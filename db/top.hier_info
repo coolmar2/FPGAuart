@@ -1,0 +1,104 @@
+|top
+CLK_OUT <= clock_div:inst.clk_out
+RST => clock_div:inst.rst
+RST => uart_tx:inst1.rst
+CLK_IN => clock_div:inst.clk_in
+TXD <= uart_tx:inst1.txd
+SEND => inst2.IN0
+data[0] => uart_tx:inst1.data[0]
+data[1] => uart_tx:inst1.data[1]
+data[2] => uart_tx:inst1.data[2]
+data[3] => uart_tx:inst1.data[3]
+data[4] => uart_tx:inst1.data[4]
+data[5] => uart_tx:inst1.data[5]
+data[6] => uart_tx:inst1.data[6]
+data[7] => uart_tx:inst1.data[7]
+CTS <= uart_tx:inst1.cts
+
+
+|top|clock_div:inst
+rst => clk_div_sig.ACLR
+rst => count[0].ACLR
+rst => count[1].ACLR
+rst => count[2].ACLR
+rst => count[3].ACLR
+rst => count[4].ACLR
+rst => count[5].ACLR
+rst => count[6].ACLR
+rst => count[7].ACLR
+rst => count[8].ACLR
+rst => count[9].ACLR
+rst => count[10].ACLR
+clk_in => clk_div_sig.CLK
+clk_in => count[0].CLK
+clk_in => count[1].CLK
+clk_in => count[2].CLK
+clk_in => count[3].CLK
+clk_in => count[4].CLK
+clk_in => count[5].CLK
+clk_in => count[6].CLK
+clk_in => count[7].CLK
+clk_in => count[8].CLK
+clk_in => count[9].CLK
+clk_in => count[10].CLK
+clk_out <= clk_div_sig.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|top|uart_tx:inst1
+rst => busy.ACLR
+rst => cts~reg0.PRESET
+rst => txd~reg0.PRESET
+rst => bit_counter[0].ACLR
+rst => bit_counter[1].ACLR
+rst => bit_counter[2].ACLR
+rst => bit_counter[3].ACLR
+rst => data_reg[0].ENA
+rst => data_reg[10].ENA
+rst => data_reg[9].ENA
+rst => data_reg[8].ENA
+rst => data_reg[7].ENA
+rst => data_reg[6].ENA
+rst => data_reg[5].ENA
+rst => data_reg[4].ENA
+rst => data_reg[3].ENA
+rst => data_reg[2].ENA
+rst => data_reg[1].ENA
+clk => data_reg[0].CLK
+clk => data_reg[1].CLK
+clk => data_reg[2].CLK
+clk => data_reg[3].CLK
+clk => data_reg[4].CLK
+clk => data_reg[5].CLK
+clk => data_reg[6].CLK
+clk => data_reg[7].CLK
+clk => data_reg[8].CLK
+clk => data_reg[9].CLK
+clk => data_reg[10].CLK
+clk => busy.CLK
+clk => cts~reg0.CLK
+clk => txd~reg0.CLK
+clk => bit_counter[0].CLK
+clk => bit_counter[1].CLK
+clk => bit_counter[2].CLK
+clk => bit_counter[3].CLK
+send => process_0.IN1
+data[0] => parity_bit.IN0
+data[0] => data_reg.DATAB
+data[1] => parity_bit.IN1
+data[1] => data_reg.DATAB
+data[2] => parity_bit.IN1
+data[2] => data_reg.DATAB
+data[3] => parity_bit.IN1
+data[3] => data_reg.DATAB
+data[4] => parity_bit.IN1
+data[4] => data_reg.DATAB
+data[5] => parity_bit.IN1
+data[5] => data_reg.DATAB
+data[6] => parity_bit.IN1
+data[6] => data_reg.DATAB
+data[7] => parity_bit.IN1
+data[7] => data_reg.DATAB
+txd <= txd~reg0.DB_MAX_OUTPUT_PORT_TYPE
+cts <= cts~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
